@@ -1,141 +1,232 @@
-# 🚀 Welcome to Z.ai Code Scaffold
+# 🎵 YouTube Music Player
 
-A modern, production-ready web application scaffold powered by cutting-edge technologies, designed to accelerate your development with [Z.ai](https://chat.z.ai)'s AI-powered coding assistance.
+A modern, Spotify-inspired YouTube music player built with Next.js 15, featuring a sleek dark interface, real-time playback, and favorites management.
 
-## ✨ Technology Stack
+![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue?style=flat-square&logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38B2AC?style=flat-square&logo=tailwind-css)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-This scaffold provides a robust foundation built with:
+## ✨ Features
 
-### 🎯 Core Framework
-- **⚡ Next.js 16** - The React framework for production with App Router
-- **📘 TypeScript 5** - Type-safe JavaScript for better developer experience
-- **🎨 Tailwind CSS 4** - Utility-first CSS framework for rapid UI development
+### 🎧 Music Playback
+- **YouTube Integration** - Search and play any song from YouTube
+- **Direct URL Support** - Paste YouTube URLs directly to play specific videos
+- **Live Stream Support** - Listen to live streams with real-time indicator
+- **Repeat Mode** - Single track repeat functionality
+- **Volume Control** - Adjustable volume with mute toggle
 
-### 🧩 UI Components & Styling
-- **🧩 shadcn/ui** - High-quality, accessible components built on Radix UI
-- **🎯 Lucide React** - Beautiful & consistent icon library
-- **🌈 Framer Motion** - Production-ready motion library for React
-- **🎨 Next Themes** - Perfect dark mode in 2 lines of code
+### 💾 Library Management
+- **Favorites System** - Save your favorite tracks locally
+- **Persistent Storage** - Favorites and settings saved across sessions
+- **Quick Access** - Switch between Search and Favorites tabs
 
-### 📋 Forms & Validation
-- **🎣 React Hook Form** - Performant forms with easy validation
-- **✅ Zod** - TypeScript-first schema validation
+### 🎨 User Interface
+- **Spotify-Inspired Design** - Dark theme with signature green accents
+- **Responsive Layout** - Works seamlessly on desktop and mobile
+- **Animated Visualizations** - Equalizer animation for playing tracks
+- **Progress Bar** - Seekable progress indicator with time display
 
-### 🔄 State Management & Data Fetching
-- **🐻 Zustand** - Simple, scalable state management
-- **🔄 TanStack Query** - Powerful data synchronization for React
-- **🌐 Fetch** - Promise-based HTTP request
+### 🔧 Technical Features
+- **Zustand State Management** - Lightweight and efficient state handling
+- **YouTube IFrame API** - Official YouTube player integration
+- **Server-Side Search** - Backend API for YouTube search
+- **Type-Safe** - Full TypeScript implementation
 
-### 🗄️ Database & Backend
-- **🗄️ Prisma** - Next-generation TypeScript ORM
-- **🔐 NextAuth.js** - Complete open-source authentication solution
+## 🚀 Getting Started
 
-### 🎨 Advanced UI Features
-- **📊 TanStack Table** - Headless UI for building tables and datagrids
-- **🖱️ DND Kit** - Modern drag and drop toolkit for React
-- **📊 Recharts** - Redefined chart library built with React and D3
-- **🖼️ Sharp** - High performance image processing
+### Prerequisites
 
-### 🌍 Internationalization & Utilities
-- **🌍 Next Intl** - Internationalization library for Next.js
-- **📅 Date-fns** - Modern JavaScript date utility library
-- **🪝 ReactUse** - Collection of essential React hooks for modern development
+- Node.js 18.0 or later
+- npm, yarn, or bun package manager
 
-## 🎯 Why This Scaffold?
+### Installation
 
-- **🏎️ Fast Development** - Pre-configured tooling and best practices
-- **🎨 Beautiful UI** - Complete shadcn/ui component library with advanced interactions
-- **🔒 Type Safety** - Full TypeScript configuration with Zod validation
-- **📱 Responsive** - Mobile-first design principles with smooth animations
-- **🗄️ Database Ready** - Prisma ORM configured for rapid backend development
-- **🔐 Auth Included** - NextAuth.js for secure authentication flows
-- **📊 Data Visualization** - Charts, tables, and drag-and-drop functionality
-- **🌍 i18n Ready** - Multi-language support with Next Intl
-- **🚀 Production Ready** - Optimized build and deployment settings
-- **🤖 AI-Friendly** - Structured codebase perfect for AI assistance
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/youtube-music-player.git
+   cd youtube-music-player
+   ```
 
-## 🚀 Quick Start
+2. **Install dependencies**
+   ```bash
+   bun install
+   # or
+   npm install
+   # or
+   yarn install
+   ```
 
-```bash
-# Install dependencies
-bun install
+3. **Set up environment variables** (if using database features)
+   ```bash
+   cp .env.example .env
+   ```
+   
+   Configure your database URL in `.env`:
+   ```
+   DATABASE_URL="your-database-connection-string"
+   ```
 
-# Start development server
-bun run dev
+4. **Run the development server**
+   ```bash
+   bun run dev
+   # or
+   npm run dev
+   ```
 
-# Build for production
-bun run build
-
-# Start production server
-bun start
-```
-
-Open [http://localhost:3000](http://localhost:3000) to see your application running.
-
-## 🤖 Powered by Z.ai
-
-This scaffold is optimized for use with [Z.ai](https://chat.z.ai) - your AI assistant for:
-
-- **💻 Code Generation** - Generate components, pages, and features instantly
-- **🎨 UI Development** - Create beautiful interfaces with AI assistance  
-- **🔧 Bug Fixing** - Identify and resolve issues with intelligent suggestions
-- **📝 Documentation** - Auto-generate comprehensive documentation
-- **🚀 Optimization** - Performance improvements and best practices
-
-Ready to build something amazing? Start chatting with Z.ai at [chat.z.ai](https://chat.z.ai) and experience the future of AI-powered development!
+5. **Open your browser**
+   Navigate to [http://localhost:3000](http://localhost:3000)
 
 ## 📁 Project Structure
 
 ```
-src/
-├── app/                 # Next.js App Router pages
-├── components/          # Reusable React components
-│   └── ui/             # shadcn/ui components
-├── hooks/              # Custom React hooks
-└── lib/                # Utility functions and configurations
+├── app/
+│   ├── api/
+│   │   └── youtube/
+│   │       └── search/
+│   │           └── route.ts      # YouTube search API endpoint
+│   ├── globals.css               # Global styles & Spotify theme
+│   ├── layout.tsx                # Root layout with metadata
+│   └── page.tsx                  # Main application page
+├── components/
+│   ├── player/
+│   │   ├── PlayerBar.tsx         # Bottom player controls
+│   │   ├── SearchBar.tsx         # Search input component
+│   │   └── TrackList.tsx         # Track listing component
+│   └── ui/                       # shadcn/ui components
+├── hooks/
+│   ├── use-mobile.ts             # Mobile detection hook
+│   └── use-toast.ts              # Toast notification hook
+├── lib/
+│   ├── db.ts                     # Prisma database client
+│   └── utils.ts                  # Utility functions
+├── stores/
+│   └── player-store.ts           # Zustand state management
+└── prisma/
+    └── schema.prisma             # Database schema
 ```
 
-## 🎨 Available Features & Components
+## 🎮 Usage
 
-This scaffold includes a comprehensive set of modern web development tools:
+### Searching for Music
 
-### 🧩 UI Components (shadcn/ui)
-- **Layout**: Card, Separator, Aspect Ratio, Resizable Panels
-- **Forms**: Input, Textarea, Select, Checkbox, Radio Group, Switch
-- **Feedback**: Alert, Toast (Sonner), Progress, Skeleton
-- **Navigation**: Breadcrumb, Menubar, Navigation Menu, Pagination
-- **Overlay**: Dialog, Sheet, Popover, Tooltip, Hover Card
-- **Data Display**: Badge, Avatar, Calendar
+1. Enter a song name, artist, or keywords in the search bar
+2. Press Enter or click the search icon
+3. Results will display with thumbnails, titles, and durations
 
-### 📊 Advanced Data Features
-- **Tables**: Powerful data tables with sorting, filtering, pagination (TanStack Table)
-- **Charts**: Beautiful visualizations with Recharts
-- **Forms**: Type-safe forms with React Hook Form + Zod validation
+### Playing Music
 
-### 🎨 Interactive Features
-- **Animations**: Smooth micro-interactions with Framer Motion
-- **Drag & Drop**: Modern drag-and-drop functionality with DND Kit
-- **Theme Switching**: Built-in dark/light mode support
+- **Click on a track** to start playback
+- **Click the play/pause button** in the player bar to toggle playback
+- **Click on the progress bar** to seek to a specific position
 
-### 🔐 Backend Integration
-- **Authentication**: Ready-to-use auth flows with NextAuth.js
-- **Database**: Type-safe database operations with Prisma
-- **API Client**: HTTP requests with Fetch + TanStack Query
-- **State Management**: Simple and scalable with Zustand
+### Managing Favorites
 
-### 🌍 Production Features
-- **Internationalization**: Multi-language support with Next Intl
-- **Image Optimization**: Automatic image processing with Sharp
-- **Type Safety**: End-to-end TypeScript with Zod validation
-- **Essential Hooks**: 100+ useful React hooks with ReactUse for common patterns
+- Click the **heart icon** on any track to add/remove from favorites
+- Switch to the **Favorites tab** to view your saved tracks
+- Favorites are automatically saved to local storage
 
-## 🤝 Get Started with Z.ai
+### Keyboard Shortcuts
 
-1. **Clone this scaffold** to jumpstart your project
-2. **Visit [chat.z.ai](https://chat.z.ai)** to access your AI coding assistant
-3. **Start building** with intelligent code generation and assistance
-4. **Deploy with confidence** using the production-ready setup
+| Action | Shortcut |
+|--------|----------|
+| Toggle Play/Pause | Space (when focused) |
 
----
+## 🔌 API Endpoints
 
-Built with ❤️ for the developer community. Supercharged by [Z.ai](https://chat.z.ai) 🚀
+### Search YouTube
+
+```
+GET /api/youtube/search?q={query}
+```
+
+**Parameters:**
+- `q` - Search query (song name, artist, or YouTube URL)
+
+**Response:**
+```json
+{
+  "results": [
+    {
+      "id": "videoId",
+      "title": "Song Title",
+      "artist": "Channel Name",
+      "thumbnail": "https://...",
+      "duration": "3:45",
+      "durationSeconds": 225,
+      "url": "https://youtube.com/watch?v=videoId"
+    }
+  ]
+}
+```
+
+## 🎨 Theming
+
+The app uses a Spotify-inspired dark theme with CSS custom properties:
+
+| Color Variable | Value | Usage |
+|---------------|-------|-------|
+| `--background` | `#121212` | Main background |
+| `--primary` | `#1db954` | Accent color (Spotify green) |
+| `--card` | `#181818` | Card backgrounds |
+| `--secondary` | `#282828` | Secondary elements |
+
+Customize the theme in `app/globals.css`.
+
+## 🛠️ Technologies Used
+
+### Frontend
+- **[Next.js 15](https://nextjs.org/)** - React framework with App Router
+- **[React 18](https://react.dev/)** - UI library
+- **[TypeScript](https://www.typescriptlang.org/)** - Type safety
+- **[Tailwind CSS](https://tailwindcss.com/)** - Utility-first styling
+- **[shadcn/ui](https://ui.shadcn.com/)** - UI component library
+- **[Zustand](https://zustand-demo.pmnd.rs/)** - State management
+- **[Lucide Icons](https://lucide.dev/)** - Icon library
+
+### Backend
+- **[Next.js API Routes](https://nextjs.org/docs/app/building-your-application/routing/route-handlers)** - Server-side endpoints
+- **[Prisma](https://www.prisma.io/)** - Database ORM
+
+### External APIs
+- **[YouTube IFrame API](https://developers.google.com/youtube/iframe_api_reference)** - Video playback
+- **[YouTube oEmbed](https://oembed.com/)** - Video metadata
+
+## 📱 Screenshots
+
+### Search View
+The main search interface allows users to find any song on YouTube.
+
+### Player Bar
+The fixed bottom player provides full playback control including volume, progress, and repeat options.
+
+### Favorites View
+Access your saved tracks quickly with the favorites tab.
+
+## 🔒 Privacy & Legal
+
+- This app does not store any personal data
+- YouTube content is played through official YouTube APIs
+- Respect YouTube's Terms of Service when using this application
+- This project is for educational purposes only
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- [Spotify](https://spotify.com/) for design inspiration
+- [YouTube](https://youtube.com/) for their embeddable player API
+- [shadcn](https://twitter.com/shadcn) for the amazing UI components
+
